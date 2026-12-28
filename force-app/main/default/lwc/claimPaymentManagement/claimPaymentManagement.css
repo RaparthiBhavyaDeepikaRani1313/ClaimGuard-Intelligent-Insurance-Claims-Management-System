@@ -1,0 +1,21 @@
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: #16325c;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 1rem;
+}
+
+.empty-message {
+    padding: 1.5rem;
+    text-align: center;
+    color: #706e6b;
+    background: #f8f9fb;
+    border-radius: 6px;
+    margin-top: 1rem;
+}

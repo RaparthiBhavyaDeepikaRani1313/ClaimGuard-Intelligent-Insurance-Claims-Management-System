@@ -1,0 +1,228 @@
+
+<template>
+    <lightning-card title="Claim Notification Management"
+                    icon-name="standard:email">
+
+        <div class="dashboard-container">
+
+            <!-- Summary Cards -->
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <p>Total Notifications</p>
+                    <h2>{totalNotifications}</h2>
+                </div>
+
+                <div class="summary-card sent-card">
+                    <p>Sent</p>
+                    <h2>{sentCount}</h2>
+                </div>
+
+                <div class="summary-card pending-card">
+                    <p>Pending</p>
+                    <h2>{pendingCount}</h2>
+                </div>
+
+                <div class="summary-card failed-card">
+                    <p>Failed</p>
+                    <h2>{failedCount}</h2>
+                </div>
+
+            </div>
+
+            <!-- Create Notification -->
+            <div class="section-card">
+
+                <h2 class="section-title">
+                    Create New Notification
+                </h2>
+
+                <lightning-record-picker
+                    label="Select Claim"
+                    placeholder="Search claim records..."
+                    object-api-name="Insurance_Claim__c"
+                    value={selectedClaimId}
+                    onchange={handleClaimChange}
+                    required>
+                </lightning-record-picker>
+
+                <lightning-input
+                    class="form-field"
+                    type="email"
+                    label="Recipient Email"
+                    value={recipientEmail}
+                    onchange={handleEmailChange}
+                    required>
+                </lightning-input>
+
+                <lightning-combobox
+                    class="form-field"
+                    label="Notification Type"
+                    value={notificationType}
+                    options={notificationTypeOptions}
+                    onchange={handleTypeChange}
+                    placeholder="Select notification type"
+                    required>
+                </lightning-combobox>
+
+                <lightning-textarea
+                    class="form-field"
+                    label="Notification Message"
+                    value={message}
+                    onchange={handleMessageChange}
+                    placeholder="Enter notification message..."
+                    required>
+                </lightning-textarea>
+
+                <div class="button-container">
+                    <lightning-button
+                        label="Create Notification"
+                        variant="brand"
+                        onclick={handleCreateNotification}
+                        disabled={isLoading}>
+                    </lightning-button>
+
+                    <lightning-button
+                        label="Reset"
+                        variant="neutral"
+                        onclick={handleReset}>
+                    </lightning-button>
+                </div>
+
+            </div>
+
+            <!-- Notification History -->
+            <div class="section-card history-section">
+
+                <div class="history-header">
+                    <h2 class="section-title">
+                        Notification History
+                    </h2>
+
+                    <lightning-button-icon
+                        icon-name="utility:refresh"
+                        alternative-text="Refresh history"
+                        title="Refresh history"
+                        onclick={handleRefresh}
+                        disabled={isLoading}>
+                    </lightning-button-icon>
+                </div>
+
+                <template if:true={isLoading}>
+                    <lightning-spinner
+                        alternative-text="Loading notifications"
+                        size="medium">
+                    </lightning-spinner>
+                </template>
+
+                <template if:true={hasNotifications}>
+
+                    <div class="table-container">
+
+                        <table class="notification-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Notification</th>
+                                    <th>Type</th>
+                                    <th>Recipient</th>
+                                    <th>Message</th>
+                                    <th>Status</th>
+                                    <th>Sent Date</th>
+                                    <th>Update Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <template for:each={notifications}
+                                          for:item="notification">
+
+                                    <tr key={notification.Id}>
+
+                                        <td>
+                                            {notification.Name}
+                                        </td>
+
+                                        <td>
+                                            {notification.Notification_Type__c}
+                                        </td>
+
+                                        <td>
+                                            {notification.Recipient_Email__c}
+                                        </td>
+
+                                        <td class="message-cell">
+                                            {notification.Message__c}
+                                        </td>
+
+                                        <td>
+                                            <span class={notification.statusClass}>
+                                                {notification.Delivery_Status__c}
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <template if:true={notification.Sent_Date__c}>
+                                                <lightning-formatted-date-time
+                                                    value={notification.Sent_Date__c}
+                                                    year="numeric"
+                                                    month="short"
+                                                    day="2-digit"
+                                                    hour="2-digit"
+                                                    minute="2-digit">
+                                                </lightning-formatted-date-time>
+                                            </template>
+
+                                            <template if:false={notification.Sent_Date__c}>
+                                                —
+                                            </template>
+                                        </td>
+
+                                        <td>
+                                            <lightning-combobox
+                                                variant="label-hidden"
+                                                label="Update delivery status"
+                                                value={notification.Delivery_Status__c}
+                                                options={deliveryStatusOptions}
+                                                data-id={notification.Id}
+                                                onchange={handleStatusChange}
+                                                disabled={isLoading}>
+                                            </lightning-combobox>
+                                        </td>
+
+                                    </tr>
+
+                                </template>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </template>
+
+                <template if:false={hasNotifications}>
+                    <template if:false={isLoading}>
+                        <div class="empty-state">
+                            <lightning-icon
+                                icon-name="utility:email"
+                                size="large">
+                            </lightning-icon>
+
+                            <h3>No Notifications Found</h3>
+
+                            <p>
+                                Select a claim to view its notification history.
+                            </p>
+                        </div>
+                    </template>
+                </template>
+
+            </div>
+
+        </div>
+
+    </lightning-card>
+</template>

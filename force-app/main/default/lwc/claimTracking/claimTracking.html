@@ -1,0 +1,149 @@
+
+<template>
+    <div class="tracking-container">
+
+        <div class="header">
+            <div>
+                <h1>Claim Tracking</h1>
+                <p>Monitor insurance claim status and fraud risk analysis.</p>
+            </div>
+
+            <lightning-button-icon
+                icon-name="utility:refresh"
+                alternative-text="Refresh claims"
+                title="Refresh"
+                onclick={handleRefresh}>
+            </lightning-button-icon>
+        </div>
+
+        <template if:true={isLoading}>
+            <div class="loading-container">
+                <lightning-spinner
+                    alternative-text="Loading claims"
+                    size="medium">
+                </lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={error}>
+            <div class="error-message">
+                {error}
+            </div>
+        </template>
+
+        <template if:true={hasClaims}>
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <span>Total Claims</span>
+                    <h2>{totalClaims}</h2>
+                </div>
+
+                <div class="summary-card">
+                    <span>Under Review</span>
+                    <h2>{underReviewCount}</h2>
+                </div>
+
+                <div class="summary-card">
+                    <span>Approved</span>
+                    <h2>{approvedCount}</h2>
+                </div>
+
+                <div class="summary-card">
+                    <span>High Risk</span>
+                    <h2>{highRiskCount}</h2>
+                </div>
+
+            </div>
+
+            <div class="table-container">
+                <div class="table-heading">
+                    <h2>All Insurance Claims</h2>
+                    <span>{totalClaims} records</span>
+                </div>
+
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Claim Number</th>
+                                <th>Claim Type</th>
+                                <th>Claimed Amount</th>
+                                <th>Submitted Date</th>
+                                <th>Status</th>
+                                <th>Risk</th>
+                                <th>Risk Score</th>
+                                <th>Approved Amount</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <template for:each={claims} for:item="claim">
+                                <tr key={claim.Id}>
+                                    <td>
+                                        <strong>{claim.Name}</strong>
+                                    </td>
+
+                                    <td>{claim.Claim_Type__c}</td>
+
+                                    <td>
+                                        <lightning-formatted-number
+                                            value={claim.Claimed_Amount__c}
+                                            format-style="currency"
+                                            currency-code="INR">
+                                        </lightning-formatted-number>
+                                    </td>
+
+                                    <td>
+                                        <lightning-formatted-date-time
+                                            value={claim.Submission_Date__c}
+                                            year="numeric"
+                                            month="short"
+                                            day="2-digit">
+                                        </lightning-formatted-date-time>
+                                    </td>
+
+                                    <td>
+                                        <span class={claim.statusClass}>
+                                            {claim.Claim_Status__c}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <span class={claim.riskClass}>
+                                            {claim.Risk_Level__c}
+                                        </span>
+                                    </td>
+
+                                    <td>{claim.Risk_Score__c}</td>
+
+                                    <td>
+                                        <lightning-formatted-number
+                                            value={claim.Approved_Amount__c}
+                                            format-style="currency"
+                                            currency-code="INR">
+                                        </lightning-formatted-number>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </template>
+
+        <template if:false={hasClaims}>
+            <template if:false={isLoading}>
+                <div class="empty-state">
+                    <lightning-icon
+                        icon-name="utility:info"
+                        size="large">
+                    </lightning-icon>
+                    <h2>No Claims Found</h2>
+                    <p>Submitted insurance claims will appear here.</p>
+                </div>
+            </template>
+        </template>
+
+    </div>
+</template>

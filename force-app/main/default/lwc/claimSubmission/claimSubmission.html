@@ -1,0 +1,157 @@
+
+<template>
+    <div class="submission-page">
+
+        <!-- Header -->
+        <div class="form-header">
+            <div class="header-icon">
+                <lightning-icon
+                    icon-name="standard:document"
+                    size="large"
+                    alternative-text="Claim">
+                </lightning-icon>
+            </div>
+
+            <div>
+                <p class="eyebrow">CLAIM MANAGEMENT</p>
+                <h1>Submit Insurance Claim</h1>
+                <p class="header-description">
+                    Provide the details below to register a new insurance claim.
+                </p>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+
+            <div class="section-heading">
+                <h2>Claim Information</h2>
+                <p>Fields marked with * are mandatory.</p>
+            </div>
+
+            <div class="form-grid">
+
+                <!-- Insurance Policy -->
+                <div class="form-field full-width">
+                    <lightning-record-picker
+                        label="Insurance Policy"
+                        placeholder="Search and select an insurance policy"
+                        object-api-name="Insurance_Policy__c"
+                        value={policyId}
+                        matching-info={matchingInfo}
+                        display-info={displayInfo}
+                        onchange={handlePolicyChange}
+                        required>
+                    </lightning-record-picker>
+                </div>
+
+                <!-- Claim Type -->
+                <div class="form-field">
+                    <lightning-combobox
+                        name="claimType"
+                        label="Claim Type"
+                        value={claimType}
+                        options={claimTypeOptions}
+                        placeholder="Select claim type"
+                        onchange={handleClaimTypeChange}
+                        required>
+                    </lightning-combobox>
+                </div>
+
+                <!-- Incident Date -->
+                <div class="form-field">
+                    <lightning-input
+                        type="date"
+                        name="incidentDate"
+                        label="Incident Date"
+                        value={incidentDate}
+                        max={today}
+                        onchange={handleIncidentDateChange}
+                        required>
+                    </lightning-input>
+                </div>
+
+                <!-- Claimed Amount -->
+                <div class="form-field">
+                    <lightning-input
+                        type="number"
+                        name="claimedAmount"
+                        label="Claimed Amount (₹)"
+                        value={claimedAmount}
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter claimed amount"
+                        onchange={handleAmountChange}
+                        required>
+                    </lightning-input>
+                </div>
+
+                <!-- Description -->
+                <div class="form-field full-width">
+                    <lightning-textarea
+                        name="description"
+                        label="Claim Description"
+                        value={description}
+                        placeholder="Describe the incident and expenses..."
+                        max-length="32000"
+                        onchange={handleDescriptionChange}
+                        required>
+                    </lightning-textarea>
+                </div>
+
+            </div>
+
+            <!-- Information Notice -->
+            <div class="information-notice">
+                <lightning-icon
+                    icon-name="utility:info"
+                    size="small">
+                </lightning-icon>
+
+                <p>
+                    Your claim will be validated against the selected
+                    insurance policy. Fraud risk analysis will be
+                    performed automatically after submission.
+                </p>
+            </div>
+
+            <!-- Actions -->
+            <div class="form-actions">
+
+                <lightning-button
+                    label="Clear Form"
+                    variant="neutral"
+                    onclick={handleReset}
+                    disabled={isSubmitting}>
+                </lightning-button>
+
+                <lightning-button
+                    label="Submit Claim"
+                    variant="brand"
+                    icon-name="utility:send"
+                    onclick={handleSubmit}
+                    disabled={isSubmitting}>
+                </lightning-button>
+
+            </div>
+
+            <template if:true={isSubmitting}>
+                <div class="loading-area">
+                    <lightning-spinner
+                        alternative-text="Submitting claim"
+                        size="small">
+                    </lightning-spinner>
+                    <p>Submitting your claim...</p>
+                </div>
+            </template>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="form-footer">
+            ClaimGuard Insurance Management Platform
+            <span>Secure Claim Submission</span>
+        </div>
+
+    </div>
+</template>

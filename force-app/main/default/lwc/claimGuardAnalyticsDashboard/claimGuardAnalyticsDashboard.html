@@ -1,0 +1,268 @@
+
+<template>
+    <lightning-card
+        title="ClaimGuard Analytics Dashboard"
+        icon-name="standard:analytics">
+
+        <div class="dashboard-container">
+
+            <div class="dashboard-header">
+                <div>
+                    <h1>Insurance Operations Overview</h1>
+                    <p>Monitor claims, fraud risks, policies and payments.</p>
+                </div>
+
+                <lightning-button
+                    label="Refresh Analytics"
+                    icon-name="utility:refresh"
+                    variant="brand"
+                    onclick={handleRefresh}
+                    disabled={isLoading}>
+                </lightning-button>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading analytics"
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={hasData}>
+
+                <!-- KPI CARDS -->
+                <div class="kpi-grid">
+
+                    <div class="kpi-card blue">
+                        <div class="kpi-icon">
+                            <lightning-icon
+                                icon-name="standard:case"
+                                size="medium">
+                            </lightning-icon>
+                        </div>
+                        <p>Total Claims</p>
+                        <h2>{summary.totalClaims}</h2>
+                        <span>All recorded claims</span>
+                    </div>
+
+                    <div class="kpi-card green">
+                        <div class="kpi-icon">
+                            <lightning-icon
+                                icon-name="standard:task"
+                                size="medium">
+                            </lightning-icon>
+                        </div>
+                        <p>Approval Rate</p>
+                        <h2>
+                            <lightning-formatted-number
+                                value={summary.approvalRate}
+                                maximum-fraction-digits="1">
+                            </lightning-formatted-number>%
+                        </h2>
+                        <span>Approved / decided claims</span>
+                    </div>
+
+                    <div class="kpi-card red">
+                        <div class="kpi-icon">
+                            <lightning-icon
+                                icon-name="utility:warning"
+                                size="medium">
+                            </lightning-icon>
+                        </div>
+                        <p>High Risk Claims</p>
+                        <h2>{summary.highRiskClaims}</h2>
+                        <span>Require attention</span>
+                    </div>
+
+                    <div class="kpi-card purple">
+                        <div class="kpi-icon">
+                            <lightning-icon
+                                icon-name="standard:account"
+                                size="medium">
+                            </lightning-icon>
+                        </div>
+                        <p>Total Policies</p>
+                        <h2>{summary.totalPolicies}</h2>
+                        <span>Registered policies</span>
+                    </div>
+
+                    <div class="kpi-card orange">
+                        <div class="kpi-icon">
+                            <lightning-icon
+                                icon-name="standard:payment_gateway"
+                                size="medium">
+                            </lightning-icon>
+                        </div>
+                        <p>Total Payments</p>
+                        <h2>{summary.totalPayments}</h2>
+                        <span>Recorded transactions</span>
+                    </div>
+
+                    <div class="kpi-card teal">
+                        <div class="kpi-icon">
+                            <lightning-icon
+                                icon-name="utility:money"
+                                size="medium">
+                            </lightning-icon>
+                        </div>
+                        <p>Payment Amount</p>
+                        <h2 class="amount-value">
+                            <lightning-formatted-number
+                                value={summary.totalPaymentAmount}
+                                format-style="currency"
+                                currency-code="INR"
+                                maximum-fraction-digits="0">
+                            </lightning-formatted-number>
+                        </h2>
+                        <span>All recorded payment amounts</span>
+                    </div>
+
+                </div>
+
+                <!-- CLAIM STATUS AND FRAUD RISK -->
+                <div class="analytics-grid">
+
+                    <div class="analytics-card">
+                        <h2>Claim Status Distribution</h2>
+                        <p class="card-subtitle">
+                            Breakdown of claims by current status
+                        </p>
+
+                        <template for:each={claimStatusData} for:item="item">
+                            <div class="chart-row" key={item.label}>
+                                <div class="chart-label">
+                                    <span>{item.label}</span>
+                                    <strong>{item.count}</strong>
+                                </div>
+
+                                <lightning-progress-bar
+                                    value={item.percentage}
+                                    size="medium">
+                                </lightning-progress-bar>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div class="analytics-card">
+                        <h2>Fraud Risk Analysis</h2>
+                        <p class="card-subtitle">
+                            Distribution of claims by risk level
+                        </p>
+
+                        <template for:each={riskData} for:item="item">
+                            <div class="chart-row" key={item.label}>
+                                <div class="chart-label">
+                                    <span>{item.label}</span>
+                                    <strong>{item.count}</strong>
+                                </div>
+
+                                <lightning-progress-bar
+                                    value={item.percentage}
+                                    size="medium">
+                                </lightning-progress-bar>
+                            </div>
+                        </template>
+
+                        <div class="risk-note">
+                            High-risk claims require investigation.
+                            A high risk score does not establish fraud.
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- PAYMENT ANALYTICS -->
+                <div class="analytics-card payment-section">
+
+                    <h2>Payment Analytics</h2>
+                    <p class="card-subtitle">
+                        Overview of payment transaction statuses
+                    </p>
+
+                    <div class="payment-grid">
+
+                        <div class="payment-item">
+                            <span class="payment-dot completed"></span>
+                            <p>Completed Payments</p>
+                            <h3>{summary.completedPayments}</h3>
+                        </div>
+
+                        <div class="payment-item">
+                            <span class="payment-dot pending"></span>
+                            <p>Pending Payments</p>
+                            <h3>{summary.pendingPayments}</h3>
+                        </div>
+
+                        <div class="payment-item">
+                            <span class="payment-dot failed"></span>
+                            <p>Failed Payments</p>
+                            <h3>{summary.failedPayments}</h3>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CLAIM PROCESSING OVERVIEW -->
+                <div class="analytics-card">
+
+                    <h2>Claim Processing Overview</h2>
+                    <p class="card-subtitle">
+                        Detailed claim status counts
+                    </p>
+
+                    <div class="status-grid">
+
+                        <div class="status-item">
+                            <span>Submitted</span>
+                            <strong>{summary.submittedClaims}</strong>
+                        </div>
+
+                        <div class="status-item">
+                            <span>Under Review</span>
+                            <strong>{summary.underReviewClaims}</strong>
+                        </div>
+
+                        <div class="status-item">
+                            <span>Pending Documents</span>
+                            <strong>{summary.pendingDocumentsClaims}</strong>
+                        </div>
+
+                        <div class="status-item">
+                            <span>Investigation</span>
+                            <strong>{summary.investigationClaims}</strong>
+                        </div>
+
+                        <div class="status-item">
+                            <span>Approved</span>
+                            <strong>{summary.approvedClaims}</strong>
+                        </div>
+
+                        <div class="status-item">
+                            <span>Rejected</span>
+                            <strong>{summary.rejectedClaims}</strong>
+                        </div>
+
+                        <div class="status-item">
+                            <span>Settled</span>
+                            <strong>{summary.settledClaims}</strong>
+                        </div>
+
+                    </div>
+                </div>
+
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="error-box">
+                    <lightning-icon
+                        icon-name="utility:error"
+                        variant="error"
+                        size="small">
+                    </lightning-icon>
+                    <p>{errorMessage}</p>
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>

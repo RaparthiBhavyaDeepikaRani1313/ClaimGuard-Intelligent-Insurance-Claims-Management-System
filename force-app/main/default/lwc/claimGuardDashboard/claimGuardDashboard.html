@@ -1,0 +1,316 @@
+
+<template>
+    <div class="dashboard">
+
+        <!-- Dashboard Header -->
+        <div class="dashboard-header">
+            <div>
+                <p class="eyebrow">INSURANCE OPERATIONS</p>
+                <h1>ClaimGuard Dashboard</h1>
+                <p class="subtitle">
+                    Monitor claims, payments and fraud risk from one place.
+                </p>
+            </div>
+
+            <div class="header-status">
+                <span class="status-dot"></span>
+                System Overview
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <template if:true={isLoading}>
+            <div class="loading-container">
+                <lightning-spinner
+                    alternative-text="Loading dashboard"
+                    size="medium">
+                </lightning-spinner>
+            </div>
+        </template>
+
+        <!-- Error -->
+        <template if:true={errorMessage}>
+            <div class="error-panel">
+                {errorMessage}
+            </div>
+        </template>
+
+        <!-- Dashboard Content -->
+        <template if:false={isLoading}>
+            <template if:false={errorMessage}>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+
+                    <div class="kpi-card blue-card">
+                        <div class="kpi-top">
+                            <span>Total Recent Claims</span>
+                            <lightning-icon
+                                icon-name="standard:case"
+                                size="medium">
+                            </lightning-icon>
+                        </div>
+                        <h2>{totalClaims}</h2>
+                        <p>Claims retrieved from Salesforce</p>
+                    </div>
+
+                    <div class="kpi-card orange-card">
+                        <div class="kpi-top">
+                            <span>Pending Claims</span>
+                            <lightning-icon
+                                icon-name="utility:clock"
+                                size="medium">
+                            </lightning-icon>
+                        </div>
+                        <h2>{pendingClaims}</h2>
+                        <p>Awaiting further processing</p>
+                    </div>
+
+                    <div class="kpi-card green-card">
+                        <div class="kpi-top">
+                            <span>Approved Claims</span>
+                            <lightning-icon
+                                icon-name="utility:success"
+                                size="medium">
+                            </lightning-icon>
+                        </div>
+                        <h2>{approvedClaims}</h2>
+                        <p>Approved for settlement</p>
+                    </div>
+
+                    <div class="kpi-card red-card">
+                        <div class="kpi-top">
+                            <span>High Risk Claims</span>
+                            <lightning-icon
+                                icon-name="utility:warning"
+                                size="medium">
+                            </lightning-icon>
+                        </div>
+                        <h2>{highRiskClaims}</h2>
+                        <p>Require closer investigation</p>
+                    </div>
+
+                </div>
+
+                <!-- Overview Sections -->
+                <div class="content-grid">
+
+                    <!-- Claims Overview -->
+                    <section class="panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Claims Overview</h2>
+                                <p>Recent claim status distribution</p>
+                            </div>
+                        </div>
+
+                        <div class="overview-item">
+                            <span>Submitted</span>
+                            <strong>{submittedClaims}</strong>
+                        </div>
+
+                        <lightning-progress-bar
+                            value={submittedPercentage}
+                            size="small">
+                        </lightning-progress-bar>
+
+                        <div class="overview-item">
+                            <span>Under Review</span>
+                            <strong>{underReviewClaims}</strong>
+                        </div>
+
+                        <lightning-progress-bar
+                            value={reviewPercentage}
+                            size="small">
+                        </lightning-progress-bar>
+
+                        <div class="overview-item">
+                            <span>Approved</span>
+                            <strong>{approvedClaims}</strong>
+                        </div>
+
+                        <lightning-progress-bar
+                            value={approvedPercentage}
+                            size="small">
+                        </lightning-progress-bar>
+
+                        <div class="overview-item">
+                            <span>Rejected</span>
+                            <strong>{rejectedClaims}</strong>
+                        </div>
+
+                        <lightning-progress-bar
+                            value={rejectedPercentage}
+                            size="small">
+                        </lightning-progress-bar>
+
+                    </section>
+
+                    <!-- Fraud Risk Analysis -->
+                    <section class="panel risk-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Fraud Risk Analysis</h2>
+                                <p>Risk distribution of recent claims</p>
+                            </div>
+
+                            <lightning-icon
+                                icon-name="utility:shield"
+                                size="large">
+                            </lightning-icon>
+                        </div>
+
+                        <div class="risk-summary">
+                            <div class="risk-number">
+                                {highRiskClaims}
+                            </div>
+
+                            <div>
+                                <strong>High Risk Claims</strong>
+                                <p>Require manual investigation</p>
+                            </div>
+                        </div>
+
+                        <div class="risk-row">
+                            <span class="risk-indicator low"></span>
+                            <span>Low Risk</span>
+                            <strong>{lowRiskClaims}</strong>
+                        </div>
+
+                        <div class="risk-row">
+                            <span class="risk-indicator medium"></span>
+                            <span>Medium Risk</span>
+                            <strong>{mediumRiskClaims}</strong>
+                        </div>
+
+                        <div class="risk-row">
+                            <span class="risk-indicator high"></span>
+                            <span>High Risk</span>
+                            <strong>{highRiskClaims}</strong>
+                        </div>
+
+                        <div class="risk-note">
+                            High risk indicates a need for investigation,
+                            not confirmed fraud.
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- Recent Claims -->
+                <section class="panel recent-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Recent Claims</h2>
+                            <p>Latest claims retrieved from Salesforce</p>
+                        </div>
+
+                        <span class="record-count">
+                            {totalClaims} Records
+                        </span>
+                    </div>
+
+                    <template if:true={hasClaims}>
+
+                        <div class="table-container">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Claim Number</th>
+                                        <th>Claim Type</th>
+                                        <th>Claimed Amount</th>
+                                        <th>Submission Date</th>
+                                        <th>Status</th>
+                                        <th>Risk</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <template
+                                        for:each={claims}
+                                        for:item="claim">
+
+                                        <tr key={claim.Id}>
+
+                                            <td class="claim-number">
+                                                {claim.Name}
+                                            </td>
+
+                                            <td>
+                                                {claim.Claim_Type__c}
+                                            </td>
+
+                                            <td>
+                                                <lightning-formatted-number
+                                                    value={claim.Claimed_Amount__c}
+                                                    format-style="currency"
+                                                    currency-code="INR">
+                                                </lightning-formatted-number>
+                                            </td>
+
+                                            <td>
+                                                <lightning-formatted-date-time
+                                                    value={claim.Submission_Date__c}
+                                                    year="numeric"
+                                                    month="short"
+                                                    day="2-digit">
+                                                </lightning-formatted-date-time>
+                                            </td>
+
+                                            <td>
+                                                <span class={claim.statusClass}>
+                                                    {claim.Claim_Status__c}
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <span class={claim.riskClass}>
+                                                    {claim.Risk_Level__c}
+                                                </span>
+                                            </td>
+
+                                        </tr>
+
+                                    </template>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                    </template>
+
+                    <template if:false={hasClaims}>
+                        <div class="empty-state">
+
+                            <lightning-icon
+                                icon-name="utility:info"
+                                size="large">
+                            </lightning-icon>
+
+                            <h3>No claims found</h3>
+
+                            <p>
+                                Submit an insurance claim to see it here.
+                            </p>
+
+                        </div>
+                    </template>
+
+                </section>
+
+            </template>
+        </template>
+
+        <!-- Footer -->
+        <div class="dashboard-footer">
+            <span>ClaimGuard Insurance Management Platform</span>
+            <span>Powered by Salesforce</span>
+        </div>
+
+    </div>
+</template>

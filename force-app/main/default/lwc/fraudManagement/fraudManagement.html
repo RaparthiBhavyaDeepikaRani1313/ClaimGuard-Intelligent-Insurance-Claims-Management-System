@@ -1,0 +1,234 @@
+
+<template>
+    <div class="fraud-container">
+
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>Fraud Investigation Center</h1>
+                <p>Monitor suspicious claims and manage fraud investigations.</p>
+            </div>
+        </div>
+
+        <div class="content-grid">
+
+            <!-- Create Fraud Alert -->
+            <section class="alert-card">
+                <h2>Create Fraud Alert</h2>
+
+                <p class="section-description">
+                    Select a high-risk claim and record the reason for investigation.
+                </p>
+
+                <lightning-record-picker
+                    label="Select High-Risk Insurance Claim"
+                    placeholder="Search high-risk claim number..."
+                    object-api-name="Insurance_Claim__c"
+                    matching-info={claimMatchingInfo}
+                    display-info={claimDisplayInfo}
+                    filter={claimFilter}
+                    onchange={handleClaimChange}
+                    required>
+                </lightning-record-picker>
+
+                <lightning-textarea
+                    class="field-spacing"
+                    label="Alert Reason"
+                    placeholder="Explain why this claim requires investigation..."
+                    value={alertReason}
+                    onchange={handleReasonChange}
+                    required>
+                </lightning-textarea>
+
+                <div class="button-row">
+
+                    <lightning-button
+                        label="Clear"
+                        onclick={handleReset}>
+                    </lightning-button>
+
+                    <lightning-button
+                        label="Create Alert"
+                        variant="brand"
+                        onclick={handleCreateAlert}
+                        disabled={isSubmitting}>
+                    </lightning-button>
+
+                </div>
+
+                <template if:true={isSubmitting}>
+                    <lightning-spinner
+                        alternative-text="Creating fraud alert"
+                        size="small">
+                    </lightning-spinner>
+                </template>
+
+            </section>
+
+            <!-- Alert Summary -->
+            <section class="summary-card">
+
+                <h2>Investigation Summary</h2>
+
+                <div class="summary-item">
+                    <span>Total Alerts</span>
+                    <strong>{totalAlerts}</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>High Risk</span>
+                    <strong>{highRiskCount}</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Under Investigation</span>
+                    <strong>{investigatingCount}</strong>
+                </div>
+
+                <div class="summary-item">
+                    <span>Confirmed</span>
+                    <strong>{confirmedCount}</strong>
+                </div>
+
+            </section>
+
+        </div>
+
+        <!-- Fraud Alert History -->
+        <section class="history-card">
+
+            <div class="history-header">
+
+                <div>
+                    <h2>Fraud Alert History</h2>
+
+                    <p class="section-description">
+                        Select a claim to view its fraud alerts and investigation history.
+                    </p>
+                </div>
+
+                <lightning-button-icon
+                    icon-name="utility:refresh"
+                    alternative-text="Refresh alerts"
+                    title="Refresh"
+                    onclick={handleRefresh}>
+                </lightning-button-icon>
+
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading fraud alerts"
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={hasAlerts}>
+
+                <div class="table-scroll">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Risk Level</th>
+                                <th>Risk Score</th>
+                                <th>Alert Reason</th>
+                                <th>Status</th>
+                                <th>Investigator</th>
+                                <th>Update Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <template for:each={alerts} for:item="alert">
+
+                                <tr key={alert.Id}>
+
+                                    <td>
+                                        <span class={alert.riskClass}>
+                                            {alert.Risk_Level__c}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        {alert.Risk_Score__c}
+                                    </td>
+
+                                    <td class="reason-cell">
+                                        {alert.Alert_Reason__c}
+                                    </td>
+
+                                    <td>
+                                        {alert.Alert_Status__c}
+                                    </td>
+
+                                    <td>
+                                        {alert.investigatorName}
+                                    </td>
+
+                                    <td>
+                                        <lightning-combobox
+                                            variant="label-hidden"
+                                            label="Update alert status"
+                                            data-id={alert.Id}
+                                            value={alert.Alert_Status__c}
+                                            options={statusOptions}
+                                            onchange={handleStatusChange}>
+                                        </lightning-combobox>
+                                    </td>
+
+                                </tr>
+
+                            </template>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </template>
+
+            <template if:false={hasAlerts}>
+                <template if:false={isLoading}>
+
+                    <div class="empty-state">
+
+                        <lightning-icon
+                            icon-name="utility:search"
+                            size="medium">
+                        </lightning-icon>
+
+                        <p>
+                            Select a high-risk claim to view its existing fraud alerts,
+                            or create a new investigation alert.
+                        </p>
+
+                    </div>
+
+                </template>
+            </template>
+
+        </section>
+
+        <!-- Information Note -->
+        <div class="information-note">
+
+            <lightning-icon
+                icon-name="utility:info"
+                size="x-small">
+            </lightning-icon>
+
+            <p>
+                A high-risk score indicates a need for investigation.
+                It does not independently establish fraud or automatically
+                reject an insurance claim. All fraud decisions require
+                manual investigation and verification.
+            </p>
+
+        </div>
+
+    </div>
+</template>

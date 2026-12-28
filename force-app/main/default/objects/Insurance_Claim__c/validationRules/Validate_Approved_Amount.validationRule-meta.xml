@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Approved_Amount</fullName>
+    <active>true</active>
+    <description>Ensures approved amount does not exceed the claimed amount.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Approved_Amount__c)),
+    Approved_Amount__c &gt; Claimed_Amount__c
+)</errorConditionFormula>
+    <errorDisplayField>Approved_Amount__c</errorDisplayField>
+    <errorMessage>Approved amount cannot exceed the claimed amount.</errorMessage>
+</ValidationRule>

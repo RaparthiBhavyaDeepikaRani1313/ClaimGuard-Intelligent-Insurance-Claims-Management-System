@@ -1,0 +1,174 @@
+
+<template>
+    <div class="review-container">
+
+        <div class="header">
+            <div>
+                <h1>Claim Review Management</h1>
+                <p>Review insurance claims and record assessment decisions.</p>
+            </div>
+        </div>
+
+        <div class="content-grid">
+
+            <!-- Review Form -->
+            <section class="review-card">
+
+                <h2>Submit Claim Review</h2>
+
+                <p class="section-description">
+                    Select a claim and record your review recommendation.
+                </p>
+
+                <lightning-record-picker
+                    label="Select Insurance Claim"
+                    placeholder="Search claim number..."
+                    object-api-name="Insurance_Claim__c"
+                    matching-info={claimMatchingInfo}
+                    display-info={claimDisplayInfo}
+                    onchange={handleClaimChange}
+                    required>
+                </lightning-record-picker>
+
+                <lightning-combobox
+                    class="field-spacing"
+                    name="decision"
+                    label="Review Decision"
+                    placeholder="Select review decision"
+                    options={decisionOptions}
+                    value={decision}
+                    onchange={handleDecisionChange}
+                    required>
+                </lightning-combobox>
+
+                <template if:true={requiresAmount}>
+                    <lightning-input
+                        class="field-spacing"
+                        type="number"
+                        label="Recommended Approval Amount"
+                        value={recommendedAmount}
+                        min="0.01"
+                        step="0.01"
+                        onchange={handleAmountChange}
+                        required>
+                    </lightning-input>
+                </template>
+
+                <lightning-textarea
+                    class="field-spacing"
+                    label="Review Comments"
+                    placeholder="Explain your findings and recommendation..."
+                    value={comments}
+                    onchange={handleCommentsChange}
+                    required>
+                </lightning-textarea>
+
+                <div class="button-row">
+
+                    <lightning-button
+                        label="Clear"
+                        onclick={handleReset}>
+                    </lightning-button>
+
+                    <lightning-button
+                        label="Submit Review"
+                        variant="brand"
+                        onclick={handleSubmit}
+                        disabled={isSubmitting}>
+                    </lightning-button>
+
+                </div>
+
+                <template if:true={isSubmitting}>
+                    <lightning-spinner
+                        alternative-text="Submitting review"
+                        size="small">
+                    </lightning-spinner>
+                </template>
+
+            </section>
+
+            <!-- Review History -->
+            <section class="history-card">
+
+                <div class="history-header">
+                    <h2>Review History</h2>
+
+                    <lightning-button-icon
+                        icon-name="utility:refresh"
+                        alternative-text="Refresh history"
+                        title="Refresh"
+                        onclick={handleRefresh}>
+                    </lightning-button-icon>
+                </div>
+
+                <p class="section-description">
+                    Previous reviews for the selected claim.
+                </p>
+
+                <template if:true={isLoadingHistory}>
+                    <lightning-spinner
+                        alternative-text="Loading review history"
+                        size="small">
+                    </lightning-spinner>
+                </template>
+
+                <template if:true={hasHistory}>
+
+                    <template for:each={history} for:item="item">
+
+                        <div class="history-item" key={item.Id}>
+
+                            <div class="history-top">
+                                <strong>{item.Decision__c}</strong>
+
+                                <span class="review-date">
+                                    <lightning-formatted-date-time
+                                        value={item.Review_Date__c}
+                                        year="numeric"
+                                        month="short"
+                                        day="2-digit">
+                                    </lightning-formatted-date-time>
+                                </span>
+                            </div>
+
+                            <p class="reviewer">
+                                Reviewer: {item.Reviewer__r.Name}
+                            </p>
+
+                            <template if:true={item.Recommended_Amount__c}>
+                                <p class="amount">
+                                    Recommended Amount:
+                                    <lightning-formatted-number
+                                        value={item.Recommended_Amount__c}
+                                        format-style="currency"
+                                        currency-code="INR">
+                                    </lightning-formatted-number>
+                                </p>
+                            </template>
+
+                            <template if:true={item.Review_Comments__c}>
+                                <p class="comments">
+                                    {item.Review_Comments__c}
+                                </p>
+                            </template>
+
+                        </div>
+
+                    </template>
+
+                </template>
+
+                <template if:false={hasHistory}>
+                    <template if:false={isLoadingHistory}>
+                        <div class="empty-state">
+                            No review history found.
+                        </div>
+                    </template>
+                </template>
+
+            </section>
+
+        </div>
+    </div>
+</template>

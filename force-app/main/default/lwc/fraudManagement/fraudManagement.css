@@ -1,0 +1,188 @@
+
+.fraud-container {
+    background: #f4f7fc;
+    padding: 24px;
+    min-height: 100%;
+    border-radius: 12px;
+}
+
+.header {
+    margin-bottom: 24px;
+}
+
+.header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #102a43;
+}
+
+.header p,
+.section-description {
+    color: #627d98;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.alert-card,
+.summary-card,
+.history-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(16, 42, 67, 0.04);
+}
+
+.alert-card h2,
+.summary-card h2,
+.history-card h2 {
+    color: #102a43;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.field-spacing {
+    display: block;
+    margin-top: 20px;
+}
+
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 0;
+    border-bottom: 1px solid #edf1f7;
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-item span {
+    color: #627d98;
+    font-size: 13px;
+}
+
+.summary-item strong {
+    color: #102a43;
+    font-size: 22px;
+}
+
+.history-card {
+    margin-top: 24px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+th {
+    background: #f4f7fc;
+    color: #486581;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    padding: 14px;
+}
+
+td {
+    padding: 14px;
+    border-bottom: 1px solid #edf1f7;
+    color: #334e68;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.reason-cell {
+    max-width: 220px;
+    white-space: normal;
+}
+
+.risk-badge {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.low {
+    background: #dcfae6;
+    color: #067647;
+}
+
+.medium {
+    background: #fff4d6;
+    color: #946200;
+}
+
+.high {
+    background: #fee4e2;
+    color: #b42318;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 15px;
+    color: #627d98;
+}
+
+.information-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 15px;
+    background: #e8f1ff;
+    border-radius: 8px;
+    color: #175cd3;
+}
+
+.information-note p {
+    font-size: 12px;
+}
+
+@media (max-width: 900px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .fraud-container {
+        padding: 12px;
+    }
+
+    .alert-card,
+    .summary-card,
+    .history-card {
+        padding: 16px;
+    }
+}

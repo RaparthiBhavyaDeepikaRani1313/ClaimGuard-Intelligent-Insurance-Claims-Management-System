@@ -1,0 +1,163 @@
+
+<template>
+    <div class="assignment-container">
+
+        <div class="header">
+            <div>
+                <h1>Claim Assignment</h1>
+                <p>Assign insurance claims to authorized adjusters.</p>
+            </div>
+        </div>
+
+        <div class="content-grid">
+
+            <!-- Assignment Form -->
+            <section class="assignment-card">
+
+                <h2>Assign Adjuster</h2>
+
+                <p class="section-description">
+                    Select a claim and assign it to an eligible adjuster.
+                </p>
+
+                <lightning-record-picker
+                    label="Select Insurance Claim"
+                    placeholder="Search claim number..."
+                    object-api-name="Insurance_Claim__c"
+                    matching-info={claimMatchingInfo}
+                    display-info={claimDisplayInfo}
+                    onchange={handleClaimChange}
+                    required>
+                </lightning-record-picker>
+
+                <lightning-combobox
+                    class="field-spacing"
+                    name="adjuster"
+                    label="Select Adjuster"
+                    placeholder={adjusterPlaceholder}
+                    options={adjusterOptions}
+                    value={adjusterId}
+                    onchange={handleAdjusterChange}
+                    disabled={adjusterLoading}
+                    required>
+                </lightning-combobox>
+
+                <template if:true={adjusterLoading}>
+                    <p class="helper-text">
+                        Loading available adjusters...
+                    </p>
+                </template>
+
+                <template if:false={adjusterLoading}>
+                    <template if:false={hasAdjusters}>
+                        <p class="helper-text warning">
+                            No active users with the ClaimGuard Adjuster role were found.
+                        </p>
+                    </template>
+                </template>
+
+                <lightning-textarea
+                    class="field-spacing"
+                    label="Assignment Remarks"
+                    placeholder="Enter assignment instructions..."
+                    value={remarks}
+                    onchange={handleRemarksChange}>
+                </lightning-textarea>
+
+                <div class="button-row">
+
+                    <lightning-button
+                        label="Clear"
+                        onclick={handleReset}>
+                    </lightning-button>
+
+                    <lightning-button
+                        label="Assign Claim"
+                        variant="brand"
+                        onclick={handleAssign}
+                        disabled={assignDisabled}>
+                    </lightning-button>
+
+                </div>
+
+                <template if:true={isSubmitting}>
+                    <lightning-spinner
+                        alternative-text="Assigning claim"
+                        size="small">
+                    </lightning-spinner>
+                </template>
+
+            </section>
+
+            <!-- Assignment History -->
+            <section class="history-card">
+
+                <div class="history-header">
+                    <h2>Assignment History</h2>
+
+                    <lightning-button-icon
+                        icon-name="utility:refresh"
+                        alternative-text="Refresh history"
+                        title="Refresh"
+                        onclick={handleRefresh}>
+                    </lightning-button-icon>
+                </div>
+
+                <p class="section-description">
+                    Select a claim to view its assignment history.
+                </p>
+
+                <template if:true={hasHistory}>
+
+                    <template for:each={history} for:item="item">
+
+                        <div class="history-item" key={item.Id}>
+
+                            <div class="history-top">
+                                <strong>
+                                    {item.Adjuster__r.Name}
+                                </strong>
+
+                                <span class="assignment-status">
+                                    {item.Assignment_Status__c}
+                                </span>
+                            </div>
+
+                            <p>
+                                Assigned:
+
+                                <lightning-formatted-date-time
+                                    value={item.Assigned_Date__c}
+                                    year="numeric"
+                                    month="short"
+                                    day="2-digit"
+                                    hour="2-digit"
+                                    minute="2-digit">
+                                </lightning-formatted-date-time>
+                            </p>
+
+                            <template if:true={item.Remarks__c}>
+                                <p class="remarks">
+                                    {item.Remarks__c}
+                                </p>
+                            </template>
+
+                        </div>
+
+                    </template>
+
+                </template>
+
+                <template if:false={hasHistory}>
+                    <template if:true={historyLoaded}>
+                        <div class="empty-state">
+                            No assignment history found.
+                        </div>
+                    </template>
+                </template>
+
+            </section>
+
+        </div>
+    </div>
+</template>

@@ -1,0 +1,135 @@
+
+.review-container {
+    background: #f4f7fc;
+    padding: 24px;
+    min-height: 100%;
+    border-radius: 12px;
+}
+
+.header {
+    margin-bottom: 24px;
+}
+
+.header h1 {
+    font-size: 26px;
+    font-weight: 700;
+    color: #102a43;
+}
+
+.header p,
+.section-description {
+    color: #627d98;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.review-card,
+.history-card {
+    background: #ffffff;
+    padding: 24px;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(16, 42, 67, 0.04);
+}
+
+.review-card h2,
+.history-card h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #102a43;
+}
+
+.field-spacing {
+    display: block;
+    margin-top: 20px;
+}
+
+.button-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.history-item {
+    border: 1px solid #e5eaf2;
+    border-radius: 8px;
+    padding: 16px;
+    margin-top: 16px;
+}
+
+.history-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.history-top strong {
+    color: #175cd3;
+    font-size: 14px;
+}
+
+.review-date {
+    color: #627d98;
+    font-size: 11px;
+}
+
+.reviewer {
+    color: #486581;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+.amount {
+    color: #067647;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.comments {
+    color: #334e68;
+    font-size: 13px;
+    background: #f4f7fc;
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 12px;
+    white-space: pre-wrap;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 35px 10px;
+    color: #627d98;
+}
+
+@media (max-width: 900px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .review-container {
+        padding: 12px;
+    }
+
+    .review-card,
+    .history-card {
+        padding: 16px;
+    }
+}

@@ -240,7 +240,7 @@ export default class ClaimNotificationManagement extends LightningElement {
 
                 notificationId: notificationId,
 
-                newStatus: newStatus
+                status: newStatus
 
             });
 

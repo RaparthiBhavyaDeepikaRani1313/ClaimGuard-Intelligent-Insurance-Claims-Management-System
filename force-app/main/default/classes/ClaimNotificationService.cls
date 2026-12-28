@@ -1,5 +1,5 @@
 public with sharing class ClaimNotificationService {
-
+    @AuraEnabled
     public static Id createNotification(
         Id claimId,
         String recipientEmail,
@@ -23,6 +23,7 @@ public with sharing class ClaimNotificationService {
         return notification.Id;
     }
 
+    @AuraEnabled
     public static void updateDeliveryStatus(
         Id notificationId,
         String status
@@ -31,6 +32,9 @@ public with sharing class ClaimNotificationService {
             throw new AuraHandledException(
                 'Notification ID is required.'
             );
+        }
+        if (String.isBlank(status)) {
+            throw new AuraHandledException('Delivery status is required.');
         }
 
         Claim_Notification__c notification = [
@@ -51,6 +55,7 @@ public with sharing class ClaimNotificationService {
         update notification;
     }
 
+    @AuraEnabled
     public static List<Claim_Notification__c> getNotificationHistory(
         Id claimId
     ) {
@@ -60,6 +65,7 @@ public with sharing class ClaimNotificationService {
 
         return [
             SELECT Id,
+                   Name,
                    Claim__c,
                    Recipient_Email__c,
                    Notification_Type__c,

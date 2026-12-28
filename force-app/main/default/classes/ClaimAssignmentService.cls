@@ -1,4 +1,3 @@
-
 public with sharing class ClaimAssignmentService {
 
     // Retrieve only active users assigned the Adjuster role.

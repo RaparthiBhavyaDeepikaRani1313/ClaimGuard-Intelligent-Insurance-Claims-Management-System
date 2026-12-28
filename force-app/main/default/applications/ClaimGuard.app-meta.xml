@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#0070D2</headerColor>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>Insurance Claims Management System</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>false</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>ClaimGuard</label>
+    <navType>Standard</navType>
+    <tabs>standard-home</tabs>
+    <tabs>ClaimGuard_Analytics_Dashboard</tabs>
+    <tabs>Claim_Notification_Management</tabs>
+    <tabs>Claim_Payment_Management</tabs>
+    <tabs>Fraud_Investigation</tabs>
+    <tabs>Claim_Review</tabs>
+    <tabs>Claim_Assignment</tabs>
+    <tabs>Claim_Tracking</tabs>
+    <tabs>ClaimGuard_Dashboard</tabs>
+    <tabs>Claim_Submission</tabs>
+    <tabs>standard-Account</tabs>
+    <tabs>standard-Contact</tabs>
+    <tabs>standard-report</tabs>
+    <tabs>standard-Dashboard</tabs>
+    <tabs>Insurance_Policy__c</tabs>
+    <tabs>Insurance_Claim__c</tabs>
+    <tabs>Claim_Assignment__c</tabs>
+    <tabs>Claim_Review__c</tabs>
+    <tabs>Fraud_Alert__c</tabs>
+    <tabs>Claim_Payment__c</tabs>
+    <tabs>Claim_Notification__c</tabs>
+    <uiType>Lightning</uiType>
+    <utilityBar>ClaimGuard_UtilityBar</utilityBar>
+</CustomApplication>

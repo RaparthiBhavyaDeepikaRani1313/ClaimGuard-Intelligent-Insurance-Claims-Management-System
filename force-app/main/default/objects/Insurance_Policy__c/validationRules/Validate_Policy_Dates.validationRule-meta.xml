@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validate_Policy_Dates</fullName>
+    <active>true</active>
+    <description>Ensures policy expiry date is after the start date.</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Start_Date__c)),
+    NOT(ISBLANK(Expiry_Date__c)),
+    Expiry_Date__c &lt;= Start_Date__c
+)</errorConditionFormula>
+    <errorDisplayField>Expiry_Date__c</errorDisplayField>
+    <errorMessage>Policy expiry date must be later than the policy start date.</errorMessage>
+</ValidationRule>

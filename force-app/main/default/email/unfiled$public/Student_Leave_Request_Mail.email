@@ -1,0 +1,5 @@
+Hello {!Contact.FirstName}
+Please review the student leave request.Take action on the record.
+Student details :
+Name : {!Contact.FirstName}
+Department : {!Contact.FirstName}

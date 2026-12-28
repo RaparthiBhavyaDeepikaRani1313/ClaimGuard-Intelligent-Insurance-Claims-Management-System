@@ -1,4 +1,3 @@
-
 import { LightningElement } from 'lwc';
 
 import createAlert from '@salesforce/apex/FraudAlertService.createAlert';

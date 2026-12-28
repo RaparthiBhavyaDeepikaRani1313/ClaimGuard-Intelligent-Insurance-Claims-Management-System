@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Determine_Claim_Status</name>
+        <label>Determine Claim Status</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Claim_Approved</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Claim_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Approved</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Approved_Claim_Notification</targetReference>
+            </connector>
+            <label>Claim Approved</label>
+        </rules>
+        <rules>
+            <name>Claim_Rejected</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Claim_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Rejected</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Rejected_Claim_Notification</targetReference>
+            </connector>
+            <label>Claim Rejected</label>
+        </rules>
+        <rules>
+            <name>Claim_Settled</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Claim_Status__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Settled</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Settled_Claim_Notification</targetReference>
+            </connector>
+            <label>Claim Settled</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Policyholder_Email_Available</name>
+        <label>Policyholder Email Available</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>END_ELEMENT_1</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Default Outcome</defaultConnectorLabel>
+        <rules>
+            <name>Email_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Get_Policyholder_Contact.Email</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Determine_Claim_Status</targetReference>
+            </connector>
+            <label>Email Found</label>
+        </rules>
+    </decisions>
+    <ends>
+        <name>END_ELEMENT_1</name>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+    </ends>
+    <environments>Default</environments>
+    <interviewLabel>Claim Status Update Notification Automation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Claim Status Update Notification Automation</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Create_Approved_Claim_Notification</name>
+        <label>Create Approved Claim Notification</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_1</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Claim__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Delivery_Status__c</field>
+            <value>
+                <stringValue>Pending</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Message__c</field>
+            <value>
+                <elementReference>Claim_Status_Update_Message</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Notification_Type__c</field>
+            <value>
+                <stringValue>Claim Approved</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Recipient_Email__c</field>
+            <value>
+                <elementReference>Get_Policyholder_Contact.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Claim_Notification__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Rejected_Claim_Notification</name>
+        <label>Create Rejected Claim Notification</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_1</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Claim__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Delivery_Status__c</field>
+            <value>
+                <stringValue>Pending</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Message__c</field>
+            <value>
+                <elementReference>Claim_Status_Update_Message</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Notification_Type__c</field>
+            <value>
+                <stringValue>Claim Rejected</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Recipient_Email__c</field>
+            <value>
+                <elementReference>Get_Policyholder_Contact.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Claim_Notification__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordCreates>
+        <name>Create_Settled_Claim_Notification</name>
+        <label>Create Settled Claim Notification</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>END_ELEMENT_1</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Claim__c</field>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Delivery_Status__c</field>
+            <value>
+                <stringValue>Pending</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Message__c</field>
+            <value>
+                <elementReference>Claim_Status_Update_Message</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Notification_Type__c</field>
+            <value>
+                <stringValue>Claim Settled</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Recipient_Email__c</field>
+            <value>
+                <elementReference>Get_Policyholder_Contact.Email</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Claim_Notification__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Get_Policyholder_Contact</name>
+        <label>Get Policyholder Contact</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Policyholder_Email_Available</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Policyholder__c</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Contact</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Get_Policyholder_Contact</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Claim_Status__c</field>
+            <operator>IsChanged</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <object>Insurance_Claim__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>Claim_Status_Update_Message</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Dear Policyholder,
+
+The status of your insurance claim has been updated.
+
+Please log in to ClaimGuard to view the latest status and details of your claim.
+
+Thank you for choosing ClaimGuard.
+
+Regards,
+ClaimGuard Insurance Team</text>
+    </textTemplates>
+</Flow>

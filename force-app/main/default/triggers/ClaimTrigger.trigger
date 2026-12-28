@@ -1,4 +1,3 @@
-
 trigger ClaimTrigger on Insurance_Claim__c (
     before insert,
     before update

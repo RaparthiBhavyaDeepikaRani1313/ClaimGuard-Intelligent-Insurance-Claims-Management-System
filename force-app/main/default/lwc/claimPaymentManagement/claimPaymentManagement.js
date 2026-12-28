@@ -1,4 +1,3 @@
-
 import { LightningElement } from 'lwc';
 
 import createPayment from '@salesforce/apex/ClaimPaymentService.createPayment';

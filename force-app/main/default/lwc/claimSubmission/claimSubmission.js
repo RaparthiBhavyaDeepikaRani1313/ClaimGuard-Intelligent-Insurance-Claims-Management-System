@@ -1,4 +1,3 @@
-
 import { LightningElement } from 'lwc';
 
 import submitClaim from '@salesforce/apex/ClaimService.submitClaim';

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Notification Type --></label>
+    <name>Notification_Type__c</name>
+    <picklistValues>
+        <masterLabel>Claim Approved</masterLabel>
+        <translation><!-- Claim Approved --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Claim Assigned</masterLabel>
+        <translation><!-- Claim Assigned --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Claim Rejected</masterLabel>
+        <translation><!-- Claim Rejected --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Claim Settled</masterLabel>
+        <translation><!-- Claim Settled --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Claim Submitted</masterLabel>
+        <translation><!-- Claim Submitted --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Documents Required</masterLabel>
+        <translation><!-- Documents Required --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

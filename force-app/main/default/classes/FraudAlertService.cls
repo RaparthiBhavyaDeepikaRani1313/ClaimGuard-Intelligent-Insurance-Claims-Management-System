@@ -1,4 +1,3 @@
-
 public with sharing class FraudAlertService {
 
     private static final Integer MAX_REASON_LENGTH = 255;

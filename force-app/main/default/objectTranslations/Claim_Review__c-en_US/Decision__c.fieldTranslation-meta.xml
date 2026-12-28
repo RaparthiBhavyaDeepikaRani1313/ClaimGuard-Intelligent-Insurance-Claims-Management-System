@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Decision --></label>
+    <name>Decision__c</name>
+    <picklistValues>
+        <masterLabel>Escalate</masterLabel>
+        <translation><!-- Escalate --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Pending</masterLabel>
+        <translation><!-- Pending --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Recommended Approval</masterLabel>
+        <translation><!-- Recommended Approval --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Recommended Rejection</masterLabel>
+        <translation><!-- Recommended Rejection --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Request Documents</masterLabel>
+        <translation><!-- Request Documents --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

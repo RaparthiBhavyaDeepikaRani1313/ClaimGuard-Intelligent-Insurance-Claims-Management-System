@@ -1,4 +1,3 @@
-
 import { LightningElement, track } from 'lwc';
 
 import createNotification

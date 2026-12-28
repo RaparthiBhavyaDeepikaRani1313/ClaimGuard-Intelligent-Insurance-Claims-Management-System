@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Decision__c</fullName>
+    <label>Decision</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pending</fullName>
+                <default>false</default>
+                <label>Pending</label>
+            </value>
+            <value>
+                <fullName>Recommended Approval</fullName>
+                <default>false</default>
+                <label>Recommended Approval</label>
+            </value>
+            <value>
+                <fullName>Recommended Rejection</fullName>
+                <default>false</default>
+                <label>Recommended Rejection</label>
+            </value>
+            <value>
+                <fullName>Request Documents</fullName>
+                <default>false</default>
+                <label>Request Documents</label>
+            </value>
+            <value>
+                <fullName>Escalate</fullName>
+                <default>false</default>
+                <label>Escalate</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

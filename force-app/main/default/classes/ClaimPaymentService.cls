@@ -1,4 +1,3 @@
-
 public with sharing class ClaimPaymentService {
 
     private static final Set<String> VALID_STATUSES =

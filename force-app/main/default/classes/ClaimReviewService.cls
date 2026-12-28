@@ -1,4 +1,3 @@
-
 public with sharing class ClaimReviewService {
 
     private static final Set<String> VALID_DECISIONS =

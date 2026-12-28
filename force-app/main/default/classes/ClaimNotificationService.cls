@@ -1,4 +1,3 @@
-
 public with sharing class ClaimNotificationService {
 
     public static Id createNotification(

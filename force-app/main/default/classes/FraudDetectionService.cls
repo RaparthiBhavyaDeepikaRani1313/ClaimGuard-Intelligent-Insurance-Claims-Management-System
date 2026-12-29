@@ -163,4 +163,10 @@ public with sharing class FraudDetectionService {
     private static String normalizeDescription(String value) {
         return value.trim().toLowerCase().replaceAll('\\s+', ' ');
     }
+        private static Integer weight(String ruleName, Integer fallback) {
+        Fraud_Rule__mdt rule = Fraud_Rule__mdt.getInstance(ruleName);
+        return rule == null || rule.Weight__c == null
+            ? fallback
+            : rule.Weight__c.intValue();
+    }
 }

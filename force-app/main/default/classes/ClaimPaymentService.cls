@@ -130,8 +130,6 @@ public with sharing class ClaimPaymentService {
             );
         }
     }
-
-
     // =====================================================
     // 2. UPDATE PAYMENT STATUS
     // =====================================================
@@ -190,7 +188,12 @@ public with sharing class ClaimPaymentService {
                 WITH USER_MODE
                 LIMIT 1
             ];
-
+                        if (payment.Payment_Status__c == 'Completed' &&
+                newStatus != 'Completed') {
+                throw new AuraHandledException(
+                    'A completed payment cannot be changed.'
+                );
+            }
             // Only approved claims can have completed payments.
             if (newStatus == 'Completed' &&
                 claim.Claim_Status__c != 'Approved') {
@@ -241,7 +244,18 @@ public with sharing class ClaimPaymentService {
             }
 
             Database.update(payment, AccessLevel.USER_MODE);
-
+                        if (newStatus == 'Completed') {
+                AggregateResult paid = [
+                    SELECT SUM(Payment_Amount__c) total
+                    FROM Claim_Payment__c
+                    WHERE Claim__c = :claim.Id
+                    AND Payment_Status__c = 'Completed'
+                ];
+                if ((Decimal) paid.get('total') >= claim.Approved_Amount__c) {
+                    claim.Claim_Status__c = 'Settled';
+                    Database.update(claim, AccessLevel.USER_MODE);
+                }
+            }
         } catch (AuraHandledException ex) {
             throw ex;
 

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Document_Type__c</fullName>
+    <label>Document Type</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Hospital Bill</fullName>
+                <default>false</default>
+                <label>Hospital Bill</label>
+            </value>
+            <value>
+                <fullName>ID Proof</fullName>
+                <default>false</default>
+                <label>ID Proof</label>
+            </value>
+            <value>
+                <fullName>Police Report</fullName>
+                <default>false</default>
+                <label>Police Report</label>
+            </value>
+            <value>
+                <fullName>Photo.</fullName>
+                <default>false</default>
+                <label>Photo.</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

@@ -177,11 +177,16 @@ public with sharing class ClaimAssignmentService {
                 AND UserOrGroupId IN :oldAdjusters
                 AND RowCause = 'Manual'
             ];
-            Database.insert(new Insurance_Claim__Share(
+                        Database.SaveResult result = Database.insert(new Insurance_Claim__Share(
                 ParentId = claimId,
                 UserOrGroupId = adjusterId,
                 AccessLevel = 'Edit'
             ), false);
+
+            if (!result.isSuccess()) {
+                throw new AuraHandledException(
+                    'Sharing failed: ' + result.getErrors()[0].getMessage());
+            }
         }
     }
 }

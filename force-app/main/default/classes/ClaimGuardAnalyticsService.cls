@@ -138,8 +138,15 @@ public with sharing class ClaimGuardAnalyticsService {
             result.totalPayments =
                 (Integer)paymentStats.get('total');
 
+                        AggregateResult paidStats = [
+                SELECT SUM(Payment_Amount__c) totalAmount
+                FROM Claim_Payment__c
+                WHERE Payment_Status__c = 'Completed'
+                WITH USER_MODE
+            ];
+
             Decimal paymentAmount =
-                (Decimal)paymentStats.get('totalAmount');
+                (Decimal)paidStats.get('totalAmount');
 
             result.totalPaymentAmount =
                 paymentAmount == null ? 0 : paymentAmount;
@@ -171,20 +178,14 @@ public with sharing class ClaimGuardAnalyticsService {
 
             // 6. Approval rate calculation
 
+                        Integer approvedTotal =
+                result.approvedClaims + result.settledClaims;
             Integer decidedClaims =
-                result.approvedClaims + result.rejectedClaims;
+                approvedTotal + result.rejectedClaims;
 
             if (decidedClaims > 0) {
-
                 result.approvalRate =
-                    (
-                        Decimal.valueOf(
-                            String.valueOf(result.approvedClaims)
-                        ) /
-                        Decimal.valueOf(
-                            String.valueOf(decidedClaims)
-                        )
-                    ) * 100;
+                    (Decimal.valueOf(approvedTotal) / decidedClaims) * 100;
             }
 
             return result;

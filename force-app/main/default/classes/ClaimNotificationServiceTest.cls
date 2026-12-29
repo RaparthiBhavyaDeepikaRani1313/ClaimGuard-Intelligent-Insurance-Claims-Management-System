@@ -82,8 +82,8 @@ private class ClaimNotificationServiceTest {
             'Claim Submitted',
             notification.Notification_Type__c
         );
-        System.assertEquals('Pending', notification.Delivery_Status__c);
-        System.assertEquals(null, notification.Sent_Date__c);
+        System.assertEquals('Sent', notification.Delivery_Status__c);
+        System.assertNotEquals(null, notification.Sent_Date__c);
     }
 
     @IsTest

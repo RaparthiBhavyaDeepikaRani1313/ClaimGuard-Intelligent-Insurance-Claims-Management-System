@@ -53,7 +53,7 @@ public with sharing class ClaimService {
                     Claim_Status__c = 'Submitted'
                 );
 
-            Database.insert(newClaim, AccessLevel.USER_MODE);
+            Database.insert(newClaim, AccessLevel.SYSTEM_MODE);
 
             return newClaim.Id;
 

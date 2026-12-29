@@ -6,10 +6,25 @@ public with sharing class ClaimTriggerHandler {
         processClaims(newClaims);
     }
 
-    public static void beforeUpdate(
+        public static void beforeUpdate(
         List<Insurance_Claim__c> newClaims
     ) {
-        processClaims(newClaims);
+        List<Insurance_Claim__c> changedClaims =
+            new List<Insurance_Claim__c>();
+
+        for (Insurance_Claim__c claim : newClaims) {
+            Insurance_Claim__c oldClaim =
+                (Insurance_Claim__c) Trigger.oldMap.get(claim.Id);
+
+            if (claim.Policy__c != oldClaim.Policy__c ||
+                claim.Incident_Date__c != oldClaim.Incident_Date__c ||
+                claim.Claimed_Amount__c != oldClaim.Claimed_Amount__c ||
+                claim.Claim_Type__c != oldClaim.Claim_Type__c) {
+                changedClaims.add(claim);
+            }
+        }
+
+        processClaims(changedClaims);
     }
 
     private static void processClaims(

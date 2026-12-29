@@ -115,7 +115,11 @@ public with sharing class ClaimAssignmentService {
                 claim,
                 AccessLevel.USER_MODE
             );
-
+                        Set<Id> oldAdjusters = new Set<Id>();
+            for (Claim_Assignment__c previous : previousAssignments) {
+                oldAdjusters.add(previous.Adjuster__c);
+            }
+            new SharingHelper().share(claimId, adjusterId, oldAdjusters);
             return newAssignment.Id;
 
         } catch (AuraHandledException ex) {
@@ -164,5 +168,20 @@ public with sharing class ClaimAssignmentService {
             WITH USER_MODE
             ORDER BY Assigned_Date__c DESC
         ];
+    }
+        private without sharing class SharingHelper {
+        void share(Id claimId, Id adjusterId, Set<Id> oldAdjusters) {
+            delete [
+                SELECT Id FROM Insurance_Claim__Share
+                WHERE ParentId = :claimId
+                AND UserOrGroupId IN :oldAdjusters
+                AND RowCause = 'Manual'
+            ];
+            Database.insert(new Insurance_Claim__Share(
+                ParentId = claimId,
+                UserOrGroupId = adjusterId,
+                AccessLevel = 'Edit'
+            ), false);
+        }
     }
 }

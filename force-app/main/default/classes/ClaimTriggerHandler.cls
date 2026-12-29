@@ -9,6 +9,9 @@ public with sharing class ClaimTriggerHandler {
         public static void beforeUpdate(
         List<Insurance_Claim__c> newClaims
     ) {
+                if (newClaims == null || Trigger.oldMap == null) {
+            return;
+        }
         List<Insurance_Claim__c> changedClaims =
             new List<Insurance_Claim__c>();
 

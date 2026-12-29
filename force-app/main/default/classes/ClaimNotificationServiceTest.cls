@@ -152,7 +152,7 @@ private class ClaimNotificationServiceTest {
 
     @IsTest
     static void testGetNotificationHistory() {
-
+                delete [SELECT Id FROM Claim_Notification__c];
         Insurance_Claim__c claim = getTestClaim();
 
         ClaimNotificationService.createNotification(
@@ -201,7 +201,7 @@ private class ClaimNotificationServiceTest {
 
     @IsTest
     static void testEmptyNotificationHistory() {
-
+                delete [SELECT Id FROM Claim_Notification__c];
         Insurance_Claim__c claim = getTestClaim();
 
         Test.startTest();

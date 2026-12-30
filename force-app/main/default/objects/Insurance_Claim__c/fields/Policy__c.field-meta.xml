@@ -3,6 +3,16 @@
     <fullName>Policy__c</fullName>
     <deleteConstraint>SetNull</deleteConstraint>
     <label>Policy</label>
+    <lookupFilter>
+        <active>true</active>
+        <filterItems>
+            <field>Insurance_Policy__c.Policy_Status__c</field>
+            <operation>equals</operation>
+            <value>Active</value>
+        </filterItems>
+        <infoMessage>Only active policies are shown.</infoMessage>
+        <isOptional>true</isOptional>
+    </lookupFilter>
     <referenceTo>Insurance_Policy__c</referenceTo>
     <relationshipLabel>Insurance Claims</relationshipLabel>
     <relationshipName>Insurance_Claims</relationshipName>

@@ -3,7 +3,7 @@
     <fullName>Claim_Status__c</fullName>
     <label>Claim Status</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>

@@ -94,53 +94,21 @@ public with sharing class FraudDetectionService {
         // Evaluate each incoming claim.
         for (Insurance_Claim__c claim : claims) {
 
+                        Id holderId = claim.Policyholder__c;
+
+            FraudRules.Context context = new FraudRules.Context();
+            context.policy = policyMap.get(claim.Policy__c);
+            context.previousClaims = claimCountMap.containsKey(holderId)
+                ? claimCountMap.get(holderId) : 0;
+            context.previousDescriptions = descriptionMap.containsKey(holderId)
+                ? descriptionMap.get(holderId) : new Set<String>();
+            context.description = String.isBlank(claim.Description__c)
+                ? null : normalizeDescription(claim.Description__c);
+
             Integer score = 0;
-
-            Id holderId = claim.Policyholder__c;
-
-            // Rule 1: Repeated claims.
-            if (holderId != null &&
-                claimCountMap.containsKey(holderId) &&
-                claimCountMap.get(holderId) >= 2) {
-
-                score += weight('Repeated_Claims', 25);
+            for (FraudRules.Rule rule : FraudRules.all()) {
+                score += rule.score(claim, context);
             }
-
-            // Rule 2: Unusually high claim amount.
-            Insurance_Policy__c policy =
-                policyMap.get(claim.Policy__c);
-
-            if (policy != null &&
-                policy.Coverage_Amount__c != null &&
-                claim.Claimed_Amount__c != null &&
-                claim.Claimed_Amount__c >=
-                    policy.Coverage_Amount__c * 0.75) {
-
-                score += weight('High_Amount', 25);
-            }
-
-            // Rule 3: Incident before policy start date.
-            if (policy != null &&
-                policy.Start_Date__c != null &&
-                claim.Incident_Date__c != null &&
-                claim.Incident_Date__c < policy.Start_Date__c) {
-
-                score += weight('Invalid_Policy_Date', 30);
-            }
-
-            // Rule 4: Repeated incident description.
-            if (holderId != null &&
-                String.isNotBlank(claim.Description__c) &&
-                descriptionMap.containsKey(holderId)) {
-
-                String description =
-                    normalizeDescription(claim.Description__c);
-
-                if (descriptionMap.get(holderId).contains(description)) {
-                    score += weight('Repeated_Incident', 20);
-                }
-            }
-
             // Prevent scores exceeding 100.
             score = Math.min(score, ClaimConstants.MAX_RISK_SCORE);
 
@@ -163,10 +131,5 @@ public with sharing class FraudDetectionService {
     private static String normalizeDescription(String value) {
         return value.trim().toLowerCase().replaceAll('\\s+', ' ');
     }
-        private static Integer weight(String ruleName, Integer fallback) {
-        Fraud_Rule__mdt rule = Fraud_Rule__mdt.getInstance(ruleName);
-        return rule == null || rule.Weight__c == null
-            ? fallback
-            : rule.Weight__c.intValue();
-    }
+        
 }

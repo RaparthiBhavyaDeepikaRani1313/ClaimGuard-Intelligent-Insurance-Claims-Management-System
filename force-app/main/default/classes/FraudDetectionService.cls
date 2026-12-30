@@ -103,7 +103,7 @@ public with sharing class FraudDetectionService {
                 claimCountMap.containsKey(holderId) &&
                 claimCountMap.get(holderId) >= 2) {
 
-                score += ClaimConstants.REPEATED_CLAIMS_WEIGHT;
+                score += weight('Repeated_Claims', 25);
             }
 
             // Rule 2: Unusually high claim amount.
@@ -116,7 +116,7 @@ public with sharing class FraudDetectionService {
                 claim.Claimed_Amount__c >=
                     policy.Coverage_Amount__c * 0.75) {
 
-                score += ClaimConstants.HIGH_AMOUNT_WEIGHT;
+                score += weight('High_Amount', 25);
             }
 
             // Rule 3: Incident before policy start date.
@@ -125,7 +125,7 @@ public with sharing class FraudDetectionService {
                 claim.Incident_Date__c != null &&
                 claim.Incident_Date__c < policy.Start_Date__c) {
 
-                score += ClaimConstants.INVALID_POLICY_DATE_WEIGHT;
+                score += weight('Invalid_Policy_Date', 30);
             }
 
             // Rule 4: Repeated incident description.
@@ -137,7 +137,7 @@ public with sharing class FraudDetectionService {
                     normalizeDescription(claim.Description__c);
 
                 if (descriptionMap.get(holderId).contains(description)) {
-                    score += ClaimConstants.REPEATED_INCIDENT_WEIGHT;
+                    score += weight('Repeated_Incident', 20);
                 }
             }
 

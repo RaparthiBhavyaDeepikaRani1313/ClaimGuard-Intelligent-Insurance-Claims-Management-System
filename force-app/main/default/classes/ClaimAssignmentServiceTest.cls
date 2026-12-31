@@ -67,6 +67,11 @@ private class ClaimAssignmentServiceTest {
         );
 
         insert testUser;
+        insert new PermissionSetAssignment(
+            AssigneeId = testUser.Id,
+            PermissionSetId = [SELECT Id FROM PermissionSet
+                               WHERE Name = 'ClaimGuard_Manager'].Id
+        );
         return testUser;
     }
 

@@ -8,6 +8,14 @@
         <plural>true</plural>
         <value>Insurance Policies</value>
     </caseValues>
+    <recordTypes>
+        <label><!-- Health Policy --></label>
+        <name>Health_Policy</name>
+    </recordTypes>
+    <recordTypes>
+        <label><!-- Vehicle Policy --></label>
+        <name>Vehicle_Policy</name>
+    </recordTypes>
     <startsWith>Consonant</startsWith>
     <validationRules>
         <errorMessage><!-- Policy expiry date must be later than the policy start date. --></errorMessage>

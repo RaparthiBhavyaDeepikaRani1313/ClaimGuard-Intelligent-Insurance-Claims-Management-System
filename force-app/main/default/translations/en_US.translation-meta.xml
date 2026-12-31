@@ -122,6 +122,32 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows>
+            <screens>
+                <fields>
+                    <name>Document_Text</name>
+                </fields>
+                <fields>
+                    <name>Document_Type</name>
+                </fields>
+                <name>Document_Details</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>errorText</name>
+                </fields>
+                <name>Error_Screen</name>
+            </screens>
+            <screens>
+                <fields>
+                    <name>successText</name>
+                </fields>
+                <name>Success_Screen</name>
+            </screens>
+        </flows>
+        <fullName>Add_Claim_Document</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows>
             <textTemplates>
                 <name>text</name>
             </textTemplates>
@@ -205,7 +231,15 @@
     </flowDefinitions>
     <flowDefinitions>
         <flows/>
+        <fullName>Send_Claim_Notification_Email</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
         <fullName>Submit_Recommended_Claim_for_Approval</fullName>
+    </flowDefinitions>
+    <flowDefinitions>
+        <flows/>
+        <fullName>Unassigned_Claim_Reminder</fullName>
     </flowDefinitions>
     <flowDefinitions>
         <flows>
@@ -272,6 +306,19 @@
         <label><!-- SendEmail --></label>
         <name>SendEmail</name>
     </quickActions>
+    <reportTypes>
+        <description><!-- Claims with Documents --></description>
+        <label><!-- Claims with Documents --></label>
+        <name>Claims_with_Documents</name>
+        <sections>
+            <label><!-- Claim Documents --></label>
+            <name>Claim Documents</name>
+        </sections>
+        <sections>
+            <label><!-- Insurance Claims --></label>
+            <name>Insurance Claims</name>
+        </sections>
+    </reportTypes>
     <reportTypes>
         <description><!-- Program Definition Spring &apos;24 --></description>
         <label><!-- Program Definition Spring &apos;24 --></label>

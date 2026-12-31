@@ -33,6 +33,8 @@
     <tabs>Fraud_Alert__c</tabs>
     <tabs>Claim_Payment__c</tabs>
     <tabs>Claim_Notification__c</tabs>
+    <tabs>Claim_Document__c</tabs>
+    <tabs>Service_Provider__c</tabs>
     <uiType>Lightning</uiType>
     <utilityBar>LightningSales_UtilityBar</utilityBar>
 </CustomApplication>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomFieldTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label><!-- Document Type --></label>
+    <name>Document_Type__c</name>
+    <picklistValues>
+        <masterLabel>Hospital Bill</masterLabel>
+        <translation><!-- Hospital Bill --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>ID Proof</masterLabel>
+        <translation><!-- ID Proof --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Photo.</masterLabel>
+        <translation><!-- Photo. --></translation>
+    </picklistValues>
+    <picklistValues>
+        <masterLabel>Police Report</masterLabel>
+        <translation><!-- Police Report --></translation>
+    </picklistValues>
+</CustomFieldTranslation>

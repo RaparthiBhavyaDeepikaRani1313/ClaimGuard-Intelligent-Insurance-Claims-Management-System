@@ -7,6 +7,7 @@
         <members>ClaimConstants</members>
         <members>ClaimGuardAnalyticsService</members>
         <members>ClaimGuardAnalyticsServiceTest</members>
+        <members>ClaimGuardSecurityTest</members>
         <members>ClaimNotificationService</members>
         <members>ClaimNotificationServiceTest</members>
         <members>ClaimPaymentService</members>
@@ -23,6 +24,9 @@
         <members>FraudAlertServiceTest</members>
         <members>FraudDetectionService</members>
         <members>FraudDetectionServiceTest</members>
+        <members>FraudRules</members>
+        <members>PolicyExpiryBatch</members>
+        <members>PolicyExpiryBatchTest</members>
         <members>PolicyValidationService</members>
         <members>PolicyValidationServiceTest</members>
         <members>helloWorld</members>
@@ -136,6 +140,9 @@
         <members>Claim_Assignment__c.Assignment_Status__c</members>
         <members>Claim_Assignment__c.Claim__c</members>
         <members>Claim_Assignment__c.Remarks__c</members>
+        <members>Claim_Document__c.Claim__c</members>
+        <members>Claim_Document__c.Document_Type__c</members>
+        <members>Claim_Document__c.Verified__c</members>
         <members>Claim_Notification__c.Claim__c</members>
         <members>Claim_Notification__c.Delivery_Status__c</members>
         <members>Claim_Notification__c.Message__c</members>
@@ -148,6 +155,8 @@
         <members>Claim_Payment__c.Payment_Remarks__c</members>
         <members>Claim_Payment__c.Payment_Status__c</members>
         <members>Claim_Payment__c.Transaction_Reference__c</members>
+        <members>Claim_Provider__c.Claim__c</members>
+        <members>Claim_Provider__c.Provider__c</members>
         <members>Claim_Review__c.Claim__c</members>
         <members>Claim_Review__c.Decision__c</members>
         <members>Claim_Review__c.Recommended_Amount__c</members>
@@ -167,14 +176,17 @@
         <members>Fraud_Alert__c.Investigation_Date__c</members>
         <members>Fraud_Alert__c.Risk_Level__c</members>
         <members>Fraud_Alert__c.Risk_Score__c</members>
+        <members>Fraud_Rule__mdt.Weight__c</members>
         <members>Goal.OrigGoalId__c</members>
         <members>Insurance_Claim__c.Approved_Amount__c</members>
         <members>Insurance_Claim__c.Assigned_Adjuster__c</members>
         <members>Insurance_Claim__c.Claim_Status__c</members>
         <members>Insurance_Claim__c.Claim_Type__c</members>
         <members>Insurance_Claim__c.Claimed_Amount__c</members>
+        <members>Insurance_Claim__c.Coverage_Used_Percent__c</members>
         <members>Insurance_Claim__c.Decision_Reason__c</members>
         <members>Insurance_Claim__c.Description__c</members>
+        <members>Insurance_Claim__c.Document_Count__c</members>
         <members>Insurance_Claim__c.External_Reference__c</members>
         <members>Insurance_Claim__c.Incident_Date__c</members>
         <members>Insurance_Claim__c.Policy__c</members>
@@ -182,6 +194,7 @@
         <members>Insurance_Claim__c.Risk_Level__c</members>
         <members>Insurance_Claim__c.Risk_Score__c</members>
         <members>Insurance_Claim__c.Submission_Date__c</members>
+        <members>Insurance_Claim__c.Verified_Document_Count__c</members>
         <members>Insurance_Policy__c.Coverage_Amount__c</members>
         <members>Insurance_Policy__c.Expiry_Date__c</members>
         <members>Insurance_Policy__c.Policy_Status__c</members>
@@ -200,6 +213,7 @@
         <members>Opportunity.MainCompetitors__c</members>
         <members>Opportunity.OrderNumber__c</members>
         <members>Opportunity.TrackingNumber__c</members>
+        <members>Service_Provider__c.Provider_Type__c</members>
         <members>Student__c.Age__c</members>
         <members>Student__c.Apply_Leave__c</members>
         <members>Student__c.DOB__c</members>
@@ -209,11 +223,20 @@
         <members>Student__c.Leave_Status__c</members>
         <members>Student__c.Phone_Number__c</members>
         <members>Student__c.id__c</members>
+        <members>Trigger_Setting__mdt.Enabled__c</members>
         <name>CustomField</name>
     </types>
     <types>
         <members>CustomLabels</members>
         <name>CustomLabels</name>
+    </types>
+    <types>
+        <members>Fraud_Rule.High_Amount</members>
+        <members>Fraud_Rule.Invalid_Policy_Date</members>
+        <members>Fraud_Rule.Repeated_Claims</members>
+        <members>Fraud_Rule.Repeated_Incident</members>
+        <members>Trigger_Setting.ClaimTrigger</members>
+        <name>CustomMetadata</name>
     </types>
     <types>
         <members>enablement_coaching_feedback_ready</members>
@@ -295,8 +318,10 @@
         <members>ChangeRequestRelatedItem</members>
         <members>ChatterActivity</members>
         <members>Claim_Assignment__c</members>
+        <members>Claim_Document__c</members>
         <members>Claim_Notification__c</members>
         <members>Claim_Payment__c</members>
+        <members>Claim_Provider__c</members>
         <members>Claim_Review__c</members>
         <members>CollaborationGroup</members>
         <members>CollaborationGroupMember</members>
@@ -418,6 +443,7 @@
         <members>FlowOrchestrationVersion</members>
         <members>FlowOrchestrationWorkItem</members>
         <members>Fraud_Alert__c</members>
+        <members>Fraud_Rule__mdt</members>
         <members>FulfillmentOrder</members>
         <members>FulfillmentOrderItemAdjustment</members>
         <members>FulfillmentOrderItemTax</members>
@@ -548,6 +574,7 @@
         <members>ServiceTerritory</members>
         <members>ServiceTerritoryMember</members>
         <members>ServiceTerritoryWorkType</members>
+        <members>Service_Provider__c</members>
         <members>SfdcPartnerSbscrOffer</members>
         <members>SfdcPartnerSbscrOfferItem</members>
         <members>Shift</members>
@@ -580,6 +607,7 @@
         <members>TimeSlot</members>
         <members>Topic</members>
         <members>TopicAssignment</members>
+        <members>Trigger_Setting__mdt</members>
         <members>UiPageAuthoringConv</members>
         <members>UiPageAuthoringConvTurn</members>
         <members>UnstructuredStorageSpace</members>
@@ -625,15 +653,20 @@
     </types>
     <types>
         <members>Claim_Assignment__c-en_US</members>
+        <members>Claim_Document__c-en_US</members>
         <members>Claim_Notification__c-en_US</members>
         <members>Claim_Payment__c-en_US</members>
+        <members>Claim_Provider__c-en_US</members>
         <members>Claim_Review__c-en_US</members>
         <members>Department__c-en_US</members>
         <members>Faculty__c-en_US</members>
         <members>Fraud_Alert__c-en_US</members>
+        <members>Fraud_Rule__mdt-en_US</members>
         <members>Insurance_Claim__c-en_US</members>
         <members>Insurance_Policy__c-en_US</members>
+        <members>Service_Provider__c-en_US</members>
         <members>Student__c-en_US</members>
+        <members>Trigger_Setting__mdt-en_US</members>
         <name>CustomObjectTranslation</name>
     </types>
     <types>
@@ -642,6 +675,7 @@
         <members>ClaimGuard_Dashboard</members>
         <members>Claim_Assignment</members>
         <members>Claim_Assignment__c</members>
+        <members>Claim_Document__c</members>
         <members>Claim_Notification_Management</members>
         <members>Claim_Notification__c</members>
         <members>Claim_Payment_Management</members>
@@ -654,9 +688,12 @@
         <members>Fraud_Investigation</members>
         <members>Insurance_Claim__c</members>
         <members>Insurance_Policy__c</members>
+        <members>Service_Provider__c</members>
         <name>CustomTab</name>
     </types>
     <types>
+        <members>ClaimGuardDashboards/</members>
+        <members>ClaimGuardDashboards/CbyrYPGVSIiEqXJZDSFAzURzDqGuSj</members>
         <members>Enablement_sfdcSESv60/</members>
         <members>Enablement_sfdcSESv60/Program_Dashboard_sfdcSESv60</members>
         <members>Enablement_sfdcSESv61/</members>
@@ -678,6 +715,7 @@
     </types>
     <types>
         <members>Account.Standard_Account_Duplicate_Rule</members>
+        <members>Contact.Block_Duplicate_Policyholders</members>
         <members>Contact.Standard_Contact_Duplicate_Rule</members>
         <members>Lead.Standard_Lead_Duplicate_Rule</members>
         <members>Student__c.duplicate_student_record</members>
@@ -748,6 +786,7 @@
         <members>ExpressionSetConsole_UtilityBar</members>
         <members>FlowsApp_UtilityBar</members>
         <members>Fraud_Investigation</members>
+        <members>Insurance_Claim_Record_Page</members>
         <members>LightningSalesConsole_UtilityBar</members>
         <members>LightningSales_UtilityBar</members>
         <members>LightningService_UtilityBar</members>
@@ -760,6 +799,7 @@
     </types>
     <types>
         <members>Account_contact_related_trigger</members>
+        <members>Add_Claim_Document</members>
         <members>Automatic_Claim_Rejection_Audit</members>
         <members>Automatic_Claim_Review_Creation</members>
         <members>Claim_Assignment_Notification_Automation</members>
@@ -771,13 +811,16 @@
         <members>Investigation_Escalation_Audit</members>
         <members>Populate_Approved_Claim_Amount</members>
         <members>Record_tirgger_account_flow</members>
+        <members>Send_Claim_Notification_Email</members>
         <members>Submit_Recommended_Claim_for_Approval</members>
+        <members>Unassigned_Claim_Reminder</members>
         <members>Welcomt_to_Flow_Screen</members>
         <members>sfdc_default_ReportExport_Protection_Flow</members>
         <name>Flow</name>
     </types>
     <types>
         <members>Account_contact_related_trigger</members>
+        <members>Add_Claim_Document</members>
         <members>Automatic_Claim_Rejection_Audit</members>
         <members>Automatic_Claim_Review_Creation</members>
         <members>Claim_Assignment_Notification_Automation</members>
@@ -789,7 +832,9 @@
         <members>Investigation_Escalation_Audit</members>
         <members>Populate_Approved_Claim_Amount</members>
         <members>Record_tirgger_account_flow</members>
+        <members>Send_Claim_Notification_Email</members>
         <members>Submit_Recommended_Claim_for_Approval</members>
+        <members>Unassigned_Claim_Reminder</members>
         <members>Welcomt_to_Flow_Screen</members>
         <members>sfdc_default_ReportExport_Protection_Flow</members>
         <name>FlowDefinition</name>
@@ -844,8 +889,10 @@
         <members>CaseClose-Close Case Layout</members>
         <members>CaseMilestone-Case Milestone Layout</members>
         <members>Claim_Assignment__c-Claim Assignment Layout</members>
+        <members>Claim_Document__c-Claim Document Layout</members>
         <members>Claim_Notification__c-Claim Notification Layout</members>
         <members>Claim_Payment__c-Claim Payment Layout</members>
+        <members>Claim_Provider__c-Claim Provider Layout</members>
         <members>Claim_Review__c-Claim Review Layout</members>
         <members>CommunityMemberLayout-Community Member Layout</members>
         <members>ConsumptionRate-Consumption Rate Layout</members>
@@ -886,6 +933,7 @@
         <members>FinanceTransaction-Finance Transaction Layout</members>
         <members>FlowRecord-Flow Layout</members>
         <members>Fraud_Alert__c-Fraud Alert Layout</members>
+        <members>Fraud_Rule__mdt-Fraud Rule Layout</members>
         <members>FulfillmentOrder-Fulfillment Order Layout</members>
         <members>FulfillmentOrderItemAdjustment-Fulfillment Order Item Adjustment Layout</members>
         <members>FulfillmentOrderItemTax-Fulfillment Order Item Tax Layout</members>
@@ -951,6 +999,7 @@
         <members>ServiceResourceSkill-Service Resource Skill Layout</members>
         <members>ServiceTerritory-Service Territory Layout</members>
         <members>ServiceTerritoryMember-Service Territory Member Layout</members>
+        <members>Service_Provider__c-Service Provider Layout</members>
         <members>SessionHijackingEventStore-Session Hijacking Event Store Layout</members>
         <members>Shift-Shift Layout</members>
         <members>ShiftWorkTopic-Shift Work Topic Layout</members>
@@ -965,6 +1014,7 @@
         <members>Task-Task Layout</members>
         <members>ThreatDetectionFeedback-Threat Detection Feedback Layout</members>
         <members>TimeSlot-Time Slot Layout</members>
+        <members>Trigger_Setting__mdt-Trigger Setting Layout</members>
         <members>UniversalAnomalyEventStore-Universal Anomaly Event Store Layout</members>
         <members>User-User Layout</members>
         <members>UserProvAccount-User Provisioning Account Layout</members>
@@ -1045,6 +1095,7 @@
         <members>Case.MyOpenCases</members>
         <members>ChangeRequest.AllChangeRequestsDefault</members>
         <members>Claim_Assignment__c.All</members>
+        <members>Claim_Document__c.All</members>
         <members>Claim_Notification__c.All</members>
         <members>Claim_Payment__c.All</members>
         <members>Claim_Review__c.All</members>
@@ -1135,6 +1186,7 @@
         <members>Incident.MyIncidents</members>
         <members>Individual.All_Individuals</members>
         <members>Insurance_Claim__c.All</members>
+        <members>Insurance_Claim__c.High_Risk_Claims_Insurance_Claim</members>
         <members>Insurance_Policy__c.All</members>
         <members>Invoice.mine</members>
         <members>Lead.AllOpenLeads</members>
@@ -1200,6 +1252,7 @@
         <members>ServiceResource.My_ServiceResources</members>
         <members>ServiceTerritory.All_ServiceTerritories</members>
         <members>ServiceTerritory.My_ServiceTerritories</members>
+        <members>Service_Provider__c.All</members>
         <members>Shift.All_Shifts</members>
         <members>Shift.My_Shifts</members>
         <members>ShiftEngagementChannel.All_ShiftEngagementChannels</members>
@@ -1242,6 +1295,7 @@
     </types>
     <types>
         <members>Account.Standard_Account_Match_Rule_v1_0</members>
+        <members>Contact.ClaimGuard_Contact_Match</members>
         <members>Contact.Standard_Contact_Match_Rule_v1_1</members>
         <members>Lead.Standard_Lead_Match_Rule_v1_0</members>
         <members>Student__c.duplicate_student_record</members>
@@ -1267,6 +1321,10 @@
     <types>
         <members>NotificationTypeConfig</members>
         <name>NotificationTypeConfig</name>
+    </types>
+    <types>
+        <members>Claim_Status_Path</members>
+        <name>PathAssistant</name>
     </types>
     <types>
         <members>ClaimGuard_Adjuster</members>
@@ -1361,12 +1419,20 @@
     <types>
         <members>Faculty_Profile_profilePasswordPolicy1794039079961</members>
         <members>PT1_profilePasswordPolicy1740026011544</members>
+        <members>PT2_profilePasswordPolicy1798467430303</members>
+        <members>X8_profilePasswordPolicy1798467696726</members>
         <name>ProfilePasswordPolicy</name>
     </types>
     <types>
         <members>Faculty_Profile_profileSessionSetting1794039080292</members>
         <members>PT1_profileSessionSetting1740026011694</members>
+        <members>PT2_profileSessionSetting1798467430430</members>
+        <members>X8_profileSessionSetting1798467696855</members>
         <name>ProfileSessionSetting</name>
+    </types>
+    <types>
+        <members>High_Risk_Claims</members>
+        <name>Queue</name>
     </types>
     <types>
         <members>Case.CloseCaseLightning</members>
@@ -1375,6 +1441,7 @@
         <members>CollaborationGroup.NewGroupMember</members>
         <members>CollaborationGroup.NewGroupRecord</members>
         <members>FeedItem.NewTaskFromFeedItem</members>
+        <members>Insurance_Claim__c.Add_Document</members>
         <members>LogACall</members>
         <members>NewAccount</members>
         <members>NewCase</members>
@@ -1395,6 +1462,8 @@
     <types>
         <members>Faculty__c.Non_Technical_Faculty</members>
         <members>Faculty__c.Technical_Faculty</members>
+        <members>Insurance_Policy__c.Health_Policy</members>
+        <members>Insurance_Policy__c.Vehicle_Policy</members>
         <members>Metric.Completion</members>
         <members>Metric.Progress</members>
         <name>RecordType</name>
@@ -1404,6 +1473,13 @@
         <name>RemoteSiteSetting</name>
     </types>
     <types>
+        <members>ClaimGuardReports/</members>
+        <members>ClaimGuardReports/Claim_Documents_Check_pYU</members>
+        <members>ClaimGuardReports/Claim_Status_by_Risk_Level_rLJ</members>
+        <members>ClaimGuardReports/Claims_Without_Documents_c9i</members>
+        <members>ClaimGuardReports/Claims_by_Amount_Size_AFm</members>
+        <members>ClaimGuardReports/Claims_by_Status_I4f</members>
+        <members>ClaimGuardReports/High_Risk_vs_Settled_Claims_ajv</members>
         <members>EBotR_v3/</members>
         <members>EBotR_v4/</members>
         <members>EBotR_v5/</members>
@@ -1445,6 +1521,7 @@
         <name>Report</name>
     </types>
     <types>
+        <members>Claims_with_Documents</members>
         <members>Program_Definition_sfdcSESv60</members>
         <members>Program_Definition_sfdcSESv61</members>
         <members>Program_Progress_sfdcSESv60</members>
@@ -1692,6 +1769,10 @@
         <name>Settings</name>
     </types>
     <types>
+        <members>Insurance_Claim__c.Share_Claims_with_Manager</members>
+        <name>SharingCriteriaRule</name>
+    </types>
+    <types>
         <members>AIPredictionScore</members>
         <members>AITestSuiteWorkbookAssoc</members>
         <members>AIWorkbook</members>
@@ -1867,6 +1948,7 @@
         <members>ServiceRequestRelatedRecord</members>
         <members>ServiceResource</members>
         <members>ServiceTerritory</members>
+        <members>Service_Provider__c</members>
         <members>SfdcPartnerSbscrOffer</members>
         <members>Shift</members>
         <members>Shipment</members>
@@ -2017,8 +2099,10 @@
         <members>Case</members>
         <members>ChangeRequest</members>
         <members>Claim_Assignment__c</members>
+        <members>Claim_Document__c</members>
         <members>Claim_Notification__c</members>
         <members>Claim_Payment__c</members>
+        <members>Claim_Provider__c</members>
         <members>Claim_Review__c</members>
         <members>Contact</members>
         <members>ContentDocument</members>
@@ -2043,6 +2127,7 @@
         <members>ServiceResourceSkill</members>
         <members>ServiceTerritory</members>
         <members>ServiceTerritoryMember</members>
+        <members>Service_Provider__c</members>
         <members>Shift</members>
         <members>Shipment</members>
         <members>Solution</members>
@@ -2076,6 +2161,7 @@
         <members>Claim_Submission</members>
         <members>Claim_Tracking</members>
         <members>Fraud_Investigation</members>
+        <members>Insurance_Claim_Record_Page</members>
         <members>Student_Record_Page</members>
         <name>UiViewDefinition</name>
     </types>
@@ -2116,6 +2202,7 @@
     </types>
     <types>
         <members>Account_contact_related_trigger</members>
+        <members>Add_Claim_Document</members>
         <members>Automatic_Claim_Rejection_Audit</members>
         <members>Automatic_Claim_Review_Creation</members>
         <members>Claim_Assignment_Notification_Automation</members>
@@ -2127,7 +2214,9 @@
         <members>Investigation_Escalation_Audit</members>
         <members>Populate_Approved_Claim_Amount</members>
         <members>Record_tirgger_account_flow</members>
+        <members>Send_Claim_Notification_Email</members>
         <members>Submit_Recommended_Claim_for_Approval</members>
+        <members>Unassigned_Claim_Reminder</members>
         <members>Welcomt_to_Flow_Screen</members>
         <members>sfdc_default_ReportExport_Protection_Flow</members>
         <name>WorkflowFlowAutomation</name>

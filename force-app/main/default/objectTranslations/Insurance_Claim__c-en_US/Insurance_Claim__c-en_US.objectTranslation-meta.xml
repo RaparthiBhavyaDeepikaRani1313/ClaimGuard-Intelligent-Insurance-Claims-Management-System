@@ -15,6 +15,10 @@
             <section>Custom Links</section>
         </sections>
     </layouts>
+    <quickActions>
+        <label><!-- Add Document --></label>
+        <name>Add_Document</name>
+    </quickActions>
     <startsWith>Consonant</startsWith>
     <validationRules>
         <errorMessage><!-- Approved amount cannot exceed the claimed amount. --></errorMessage>

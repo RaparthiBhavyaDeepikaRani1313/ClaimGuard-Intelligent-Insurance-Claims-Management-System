@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>Insurance_Claim__c$Name</field>
+    </columns>
+    <columns>
+        <field>Insurance_Claim__c.Claim_Documents__r$Name</field>
+    </columns>
+    <columns>
+        <field>Insurance_Claim__c$Claim_Status__c</field>
+    </columns>
+    <columns>
+        <field>Insurance_Claim__c.Claim_Documents__r$Document_Type__c</field>
+    </columns>
+    <columns>
+        <aggregateTypes>Sum</aggregateTypes>
+        <field>Insurance_Claim__c.Claim_Documents__r$Verified__c</field>
+    </columns>
+    <format>Tabular</format>
+    <name>Claim Documents Check</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Claims_with_Documents__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <timeFrameFilter>
+        <dateColumn>Insurance_Claim__c$CreatedDate</dateColumn>
+        <interval>INTERVAL_CUSTOM</interval>
+    </timeFrameFilter>
+</Report>

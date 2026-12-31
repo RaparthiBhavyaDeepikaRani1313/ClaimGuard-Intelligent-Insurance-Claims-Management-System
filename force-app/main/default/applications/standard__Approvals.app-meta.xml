@@ -15,10 +15,15 @@
     <tabs>Fraud_Alert__c</tabs>
     <tabs>Claim_Payment__c</tabs>
     <tabs>Claim_Notification__c</tabs>
+    <tabs>Claim_Document__c</tabs>
+    <tabs>Service_Provider__c</tabs>
     <uiType>Lightning</uiType>
     <workspaceConfig>
         <mappings>
             <tab>Claim_Assignment__c</tab>
+        </mappings>
+        <mappings>
+            <tab>Claim_Document__c</tab>
         </mappings>
         <mappings>
             <tab>Claim_Notification__c</tab>
@@ -37,6 +42,9 @@
         </mappings>
         <mappings>
             <tab>Insurance_Policy__c</tab>
+        </mappings>
+        <mappings>
+            <tab>Service_Provider__c</tab>
         </mappings>
         <mappings>
             <tab>standard-ApprovalsHome</tab>
